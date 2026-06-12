@@ -56,6 +56,21 @@ const TOOLS = [
       },
       required: ["tier"]
     }
+  },
+  {
+    name: "framework_crosswalk",
+    description:
+      "Map an EU AI Act risk tier to the equivalent controls in adjacent governance frameworks — " +
+      "ISO/IEC 42001, NIST AI RMF, and GDPR. Use when the user asks how the EU AI Act lines up with " +
+      "ISO 42001, NIST, GDPR, or their existing compliance program.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        tier: { type: "string", enum: Object.keys(TIERS),
+          description: "The EU AI Act tier to cross-map. One of: out_of_scope, prohibited, high_risk, gpai, transparency, minimal." }
+      },
+      required: ["tier"]
+    }
   }
 ];
 
@@ -72,8 +87,23 @@ function renderFinding(args) {
   lines.push(``);
   lines.push(`Obligations / next steps:`);
   for (const o of t.obligations) lines.push(`  • ${o}`);
+  if (t.article) { lines.push(``); lines.push(`Primary basis: ${t.article}`); }
+  lines.push(`Official text: ${t.citation}`);
   lines.push(``);
   lines.push(`This is general information, not legal advice.`);
+  return lines.join("\n") + CITATION;
+}
+
+function renderCrosswalk(tier) {
+  const t = explainTier(tier);
+  if (!t) return `Unknown tier "${tier}". Valid tiers: ${Object.keys(TIERS).join(", ")}.`;
+  const lines = [`EU AI ACT → FRAMEWORK CROSSWALK`, `Tier: ${t.badge}`, ``];
+  for (const [fw, note] of Object.entries(t.crosswalk)) {
+    lines.push(`${fw}:`);
+    lines.push(`   ${note}`);
+  }
+  lines.push(``);
+  lines.push(`EU AI Act basis: ${t.article || "n/a"} — ${t.citation}`);
   return lines.join("\n") + CITATION;
 }
 
@@ -103,6 +133,7 @@ server.setRequestHandler(CallToolRequestSchema, async (req) => {
     case "classify_ai_system": text = renderFinding(args); break;
     case "eu_ai_act_timeline": text = renderTimeline(); break;
     case "explain_tier": text = renderTier(args.tier); break;
+    case "framework_crosswalk": text = renderCrosswalk(args.tier); break;
     default:
       return { isError: true, content: [{ type: "text", text: `Unknown tool: ${name}` }] };
   }
