@@ -1,0 +1,42 @@
+{
+  "name": "disclos-eu-ai-act",
+  "version": "0.1.0",
+  "description": "MCP server that classifies AI systems under the EU AI Act (Regulation (EU) 2024/1689) — risk tier, obligations and deadlines — for AI assistants like Claude and Cursor. By Disclos.",
+  "type": "module",
+  "bin": {
+    "disclos-eu-ai-act": "src/index.js"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "eu-ai-act",
+    "ai-act",
+    "compliance",
+    "regulation-2024-1689",
+    "annex-iii",
+    "article-50",
+    "gpai",
+    "risk-classification"
+  ],
+  "author": "Gatis Ozols / Disclos (https://disclos.eu)",
+  "license": "MIT",
+  "homepage": "https://disclos.eu",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GatisOzols/disclos-eu-ai-act"
+  }
+}
