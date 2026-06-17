@@ -14,18 +14,20 @@ Ask your assistant a plain-English question and it returns a structured
 
 ## What it does
 
-Three tools:
+Four tools:
 
 | Tool | What it returns |
 |------|-----------------|
-| `classify_ai_system` | A full scope finding — tier, obligations, deadline — from a description of the product. |
+| `classify_ai_system` | A full scope finding — tier, obligations, deadline, and the exact EUR-Lex article — from a description of the product. |
 | `eu_ai_act_timeline` | The enforcement timeline (Feb 2025 → Aug 2028) and what takes effect on each date. |
 | `explain_tier` | A detailed explanation of one risk tier and its duties. |
+| `framework_crosswalk` | Maps an EU AI Act tier to the equivalent controls in **ISO/IEC 42001**, **NIST AI RMF**, and **GDPR**. |
 
 It tests every tier the Act defines: **prohibited (Art 5)**, **high-risk
 (Annex III)**, **GPAI provider (Art 53)**, **transparency (Art 50)**,
-**minimal**, and **out of scope** — and it flags the common mistake of
-**over-classifying** as high-risk.
+**minimal**, and **out of scope** — flags the common mistake of
+**over-classifying** as high-risk, and links every finding to the official
+**EUR-Lex** text.
 
 ## TL;DR — 60-second install (Claude Desktop)
 
@@ -37,7 +39,7 @@ Add this to your Claude Desktop config
   "mcpServers": {
     "disclos-eu-ai-act": {
       "command": "npx",
-      "args": ["-y", "disclos-eu-ai-act"]
+      "args": ["-y", "github:GatisOzols/disclos-eu-ai-act"]
     }
   }
 }
